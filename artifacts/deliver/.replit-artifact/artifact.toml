@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Deliver"
+version = "1.0.0"
+id = "artifacts/deliver"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25554
+
+[services.development]
+run = "pnpm --filter @workspace/deliver run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/deliver", "run", "build" ]
+publicDir = "artifacts/deliver/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25554"
+BASE_PATH = "/"

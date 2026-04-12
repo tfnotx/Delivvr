@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deliver</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            width: 100%;
+            height: 100vh;
+            background: #000000;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* ====================== SPLASH SCREEN ====================== */
+        .splash {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+            transition: opacity 0.8s ease-out;
+        }
+
+        svg {
+            width: 100%;
+            max-width: 900px;
+            height: auto;
+        }
+
+        .truck-group { animation: truck-drive 6s linear forwards; }
+        @keyframes truck-drive {
+            0%   { transform: translateX(950px); }
+            100% { transform: translateX(120px); }
+        }
+
+        .dragged-d {
+            font-size: 120px;
+            font-weight: 900;
+            fill: #ffffff;
+            animation: dragD 6s linear forwards;
+        }
+        @keyframes dragD {
+            0%   { transform: translateX(820px); }
+            100% { transform: translateX(0px); }
+        }
+
+        .letter {
+            font-size: 84px;
+            font-weight: 900;
+            fill: #ffffff;
+            letter-spacing: -6px;
+            opacity: 0;
+        }
+        .letter-e1 { animation: appear 0.35s forwards; animation-delay: 6.1s; }
+        .letter-l  { animation: appear 0.35s forwards; animation-delay: 6.5s; }
+        .letter-i  { animation: appear 0.35s forwards; animation-delay: 6.9s; }
+        .letter-v  { animation: appear 0.35s forwards; animation-delay: 7.3s; }
+        .letter-e2 { animation: appear 0.35s forwards; animation-delay: 7.7s; }
+        .letter-r  { animation: appear 0.35s forwards; animation-delay: 8.1s; }
+
+        @keyframes appear { to { opacity: 1; } }
+
+        .loading-dots {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            gap: 14px;
+            margin-top: 80px;
+            opacity: 0;
+            animation: showDots 0.7s forwards 9.5s;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            background: #ffffff;
+            border-radius: 50%;
+            animation: bounce 1.2s infinite ease-in-out;
+        }
+        .dot:nth-child(2) { animation-delay: 0.15s; }
+        .dot:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        /* Network Status Text */
+        .network-status {
+            position: absolute;
+            bottom: 40px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            text-align: center;
+            opacity: 0;
+            animation: showDots 0.7s forwards 9.5s;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse-off 2s infinite;
+        }
+
+        .status-dot.online {
+            background: #4ade80;
+            animation: pulse-on 2s infinite;
+        }
+
+        @keyframes pulse-off {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 0.3; }
+        }
+
+        @keyframes pulse-on {
+            0%, 100% { opacity: 1; box-shadow: 0 0 10px rgba(74, 222, 128, 0.5); }
+            50% { opacity: 0.7; box-shadow: 0 0 20px rgba(74, 222, 128, 0.8); }
+        }
+
+        /* ====================== HOMEPAGE ====================== */
+        .homepage {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #000000;
+            display: none;
+            flex-direction: column;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            z-index: 10;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .login-btn {
+            padding: 8px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            color: white;
+            background: transparent;
+            border: 1.5px solid rgba(255, 255, 255, 0.7);
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            border-color: white;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            opacity: 0.7;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        /* Futuristic Glassmorphic Bottom Navigation */
+        .bottom-nav {
+            height: 100px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.04) 100%);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 12px 20px;
+            position: relative;
+            z-index: 10;
+            gap: 12px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 14px 16px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.2px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            flex: 1;
+            justify-content: center;
+        }
+
+        .nav-item:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 8px 32px 0 rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .nav-item.active {
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .nav-icon {
+            font-size: 28px;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SPLASH SCREEN -->
+    <div class="splash" id="splash">
+        <svg viewBox="0 0 1000 420" xmlns="http://www.w3.org/2000/svg">
+            <g class="truck-group">
+                <g transform="translate(78, 192)">
+                    <defs>
+                        <linearGradient id="truckGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#6d28d9"/>
+                            <stop offset="25%" stop-color="#db2777"/>
+                            <stop offset="45%" stop-color="#dc2743"/>
+                            <stop offset="70%" stop-color="#f77737"/>
+                            <stop offset="100%" stop-color="#feda75"/>
+                        </linearGradient>
+                    </defs>
+                    <rect fill="url(#truckGradient)" x="5" y="-48" width="62" height="55" rx="5"/>
+                    <rect fill="#00e0ff" x="15" y="-42" width="28" height="24" rx="2"/>
+                    <rect fill="#1f1f1f" x="65" y="-45" width="138" height="52" rx="4"/>
+                    <line stroke="#333" stroke-width="6" x1="72" y1="-37" x2="197" y2="-37"/>
+                    <line stroke="#333" stroke-width="6" x1="72" y1="3" x2="197" y2="3"/>
+                    <circle fill="#0f0f0f" cx="32" cy="66" r="19"/>
+                    <circle fill="#2a2a2a" cx="32" cy="66" r="13"/>
+                    <circle fill="#444" cx="32" cy="66" r="7"/>
+                    <circle fill="#0f0f0f" cx="135" cy="66" r="19"/>
+                    <circle fill="#2a2a2a" cx="135" cy="66" r="13"/>
+                    <circle fill="#444" cx="135" cy="66" r="7"/>
+                </g>
+            </g>
+
+            <text class="dragged-d" x="280" y="265">D</text>
+            <text class="letter letter-e1" x="390" y="265">E</text>
+            <text class="letter letter-l"  x="445" y="265">L</text>
+            <text class="letter letter-i"  x="490" y="265">I</text>
+            <text class="letter letter-v"  x="535" y="265">V</text>
+            <text class="letter letter-e2" x="585" y="265">E</text>
+            <text class="letter letter-r"  x="635" y="265">R</text>
+        </svg>
+
+        <div class="loading-dots">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+
+        <div class="network-status">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Checking connection...</span>
+        </div>
+    </div>
+
+    <!-- HOMEPAGE -->
+    <div class="homepage" id="homepage">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="logo-text">Deliver</div>
+            <button class="login-btn" onclick="alert('Login button clicked! 🚚')">
+                Login
+            </button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            Your Deliver Dashboard<br>
+            (Home Feed / Map / Orders will go here)
+        </div>
+
+        <!-- Futuristic Glassmorphic Bottom Navigation -->
+        <div class="bottom-nav">
+            <div class="nav-item active">
+                <span class="nav-icon">🏠</span>
+                <span>Home</span>
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">⏱️</span>
+                <span>History</span>
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">🔍</span>
+                <span>Search</span>
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">👤</span>
+                <span>Profile</span>
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">📊</span>
+                <span>Analytics</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isOnline = false;
+
+        // Check network connection
+        function checkNetwork() {
+            // Try to fetch a small resource to verify connection
+            fetch('https://www.google.com/favicon.ico', { method: 'HEAD', mode: 'no-cors' })
+                .then(() => {
+                    isOnline = true;
+                    updateNetworkStatus();
+                })
+                .catch(() => {
+                    isOnline = false;
+                    updateNetworkStatus();
+                });
+        }
+
+        // Update network status display
+        function updateNetworkStatus() {
+            const statusDot = document.getElementById('statusDot');
+            const statusText = document.getElementById('statusText');
+
+            if (isOnline) {
+                statusDot.classList.add('online');
+                statusText.textContent = 'Connected ✓';
+                
+                // Show homepage only when connected
+                transitionToHomepage();
+            } else {
+                statusDot.classList.remove('online');
+                statusText.textContent = 'Waiting for connection...';
+            }
+        }
+
+        // Transition to homepage
+        function transitionToHomepage() {
+            const splash = document.getElementById('splash');
+            const homepage = document.getElementById('homepage');
+            
+            splash.style.opacity = '0';
+            
+            setTimeout(() => {
+                splash.style.display = 'none';
+                homepage.style.display = 'flex';
+            }, 800);
+        }
+
+        // Check network status every 2 seconds
+        setInterval(checkNetwork, 2000);
+
+        // Initial check after splash animation completes
+        setTimeout(() => {
+            checkNetwork();
+        }, 6000);
+
+        // Listen for online/offline events
+        window.addEventListener('online', () => {
+            isOnline = true;
+            updateNetworkStatus();
+        });
+
+        window.addEventListener('offline', () => {
+            isOnline = false;
+            updateNetworkStatus();
+        });
+    </script>
+</body>
+</html>

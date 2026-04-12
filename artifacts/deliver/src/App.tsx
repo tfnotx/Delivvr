@@ -107,6 +107,75 @@ function Dashboard() {
     { id: 'analytics', icon: BarChart2, label: 'Analytics' }
   ];
 
+  const notificationSections = [
+    {
+      title: 'Highlights',
+      items: [
+        {
+          initials: 'DA',
+          title: 'Dispatch AI assigned van 27 to your downtown express order.',
+          time: '13s',
+          detail: 'Priority route confirmed',
+          badge: 'Live',
+          accent: 'from-cyan-300 to-blue-500'
+        },
+        {
+          initials: 'RF',
+          title: 'Route feed detected faster access through Bay Lane 4.',
+          time: '7h',
+          detail: 'ETA reduced by 6 minutes',
+          badge: 'ETA',
+          accent: 'from-orange-300 to-pink-500'
+        },
+        {
+          initials: 'SC',
+          title: 'Scanner checkpoint cleared package DX-4921.',
+          time: '11h',
+          detail: 'Cold-chain status remains stable',
+          badge: 'OK',
+          accent: 'from-emerald-300 to-cyan-500'
+        },
+        {
+          initials: 'HQ',
+          title: 'Hub queue suggests moving fragile parcels to line B.',
+          time: '12h',
+          detail: 'Recommended by operations',
+          badge: 'Move',
+          accent: 'from-violet-300 to-fuchsia-500'
+        }
+      ]
+    },
+    {
+      title: 'Today',
+      items: [
+        {
+          initials: 'TR',
+          title: 'Truck 18 started final-mile delivery for customer zone north.',
+          time: '54m',
+          detail: 'Driver is 2 stops away',
+          badge: 'Track',
+          accent: 'from-yellow-300 to-orange-500'
+        },
+        {
+          initials: 'AL',
+          title: 'Alert: one pickup needs confirmation before loading.',
+          time: '1h',
+          detail: 'Tap login to verify account access',
+          badge: 'Alert',
+          accent: 'from-red-300 to-orange-500'
+        },
+        {
+          initials: 'PM',
+          title: 'Package manifest updated with 3 new same-day orders.',
+          time: '2h',
+          detail: 'Manifest synced successfully',
+          badge: 'Sync',
+          accent: 'from-cyan-300 to-emerald-500'
+        }
+      ]
+    }
+  ];
+
   return (
     <div className="flex flex-col h-[100dvh] w-full bg-black text-white overflow-hidden">
       <div className="h-[60px] flex items-center justify-between px-5 border-b border-white/10 z-10">
@@ -120,6 +189,48 @@ function Dashboard() {
       </div>
 
       <div className="flex-1 flex items-center justify-center p-5 text-center flex-col overflow-hidden">
+        {activeTab === 'notification' ? (
+          <div className="relative w-full max-w-5xl rounded-[34px] border border-cyan-300/25 bg-[#070b12]/95 p-4 sm:p-6 shadow-[0_0_55px_rgba(0,224,255,0.16)] backdrop-blur-2xl">
+            <div className="absolute inset-0 rounded-[34px] bg-[radial-gradient(circle_at_15%_0%,rgba(0,224,255,0.22),transparent_30%),radial-gradient(circle_at_95%_8%,rgba(99,102,241,0.2),transparent_32%)] pointer-events-none" />
+            <div className="relative flex items-center justify-between gap-3 border-b border-white/10 pb-4 text-left">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.35em] text-cyan-200/75">Notification center</p>
+                <h2 className="mt-2 text-3xl font-black tracking-tight">Delivery Updates</h2>
+              </div>
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-300/25 bg-cyan-300/10 text-cyan-200">
+                <Bell size={24} />
+              </div>
+            </div>
+
+            <div className="relative mt-5 grid gap-5 lg:grid-cols-2">
+              {notificationSections.map((section) => (
+                <section key={section.title} className="rounded-[28px] border border-white/10 bg-black/35 p-4 text-left">
+                  <h3 className="mb-4 text-xl font-black tracking-tight">{section.title}</h3>
+                  <div className="space-y-4">
+                    {section.items.map((item) => (
+                      <div key={`${section.title}-${item.title}`} className="grid grid-cols-[64px_1fr_auto] items-center gap-3 rounded-2xl border border-white/5 bg-white/[0.045] p-3 transition-all duration-300 hover:border-cyan-300/25 hover:bg-white/[0.07]">
+                        <div className={`flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br ${item.accent} p-[2px] shadow-[0_0_20px_rgba(0,224,255,0.12)]`}>
+                          <div className="flex h-full w-full items-center justify-center rounded-full bg-[#111827] text-sm font-black text-white">
+                            {item.initials}
+                          </div>
+                        </div>
+                        <div>
+                          <p className="text-sm font-medium leading-snug text-white">
+                            {item.title} <span className="font-normal text-white/45">{item.time}</span>
+                          </p>
+                          <p className="mt-1 text-xs text-white/50">{item.detail}</p>
+                        </div>
+                        <div className="hidden h-12 min-w-16 items-center justify-center rounded-2xl border border-cyan-300/20 bg-cyan-300/10 px-3 text-xs font-bold text-cyan-100 sm:flex">
+                          {item.badge}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
+          </div>
+        ) : (
         <div className="relative w-full max-w-4xl rounded-[34px] border border-cyan-300/25 bg-white/[0.06] p-5 sm:p-7 shadow-[0_0_55px_rgba(0,224,255,0.18)] backdrop-blur-2xl">
           <div className="absolute inset-0 rounded-[34px] bg-[radial-gradient(circle_at_20%_0%,rgba(0,224,255,0.24),transparent_30%),radial-gradient(circle_at_90%_15%,rgba(247,119,55,0.22),transparent_28%)] pointer-events-none" />
           <div className="absolute -left-16 top-10 h-36 w-36 rounded-full bg-cyan-400/20 blur-3xl" />
@@ -187,6 +298,7 @@ function Dashboard() {
 
           <p className="relative mt-5 text-xs font-medium uppercase tracking-[0.35em] text-cyan-100/70">Currently viewing: {activeTab}</p>
         </div>
+        )}
       </div>
 
       <div className="h-[100px] bg-gradient-to-b from-white/10 to-white/5 backdrop-blur-[30px] border-t border-white/15 flex items-center justify-around px-5 relative z-10 gap-3 pb-safe">

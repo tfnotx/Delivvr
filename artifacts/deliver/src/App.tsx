@@ -98,6 +98,7 @@ function SplashScreen({ onComplete }: { onComplete: () => void }) {
 
 function LoginScreen({ onBack }: { onBack: () => void }) {
   const [showSignInForm, setShowSignInForm] = useState(false);
+  const [showSignUpForm, setShowSignUpForm] = useState(false);
 
   return (
     <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-black text-white">
@@ -154,9 +155,54 @@ function LoginScreen({ onBack }: { onBack: () => void }) {
               Back to login options
             </button>
           </div>
+        ) : showSignUpForm ? (
+          <div className="mt-auto w-full max-w-xl rounded-[32px] border border-white/15 bg-white/[0.06] p-6 text-left shadow-[0_0_45px_rgba(0,224,255,0.14)] backdrop-blur-xl">
+            <h2 className="text-3xl font-black tracking-tight">Create account</h2>
+            <p className="mt-2 text-sm text-white/55">Join Deliver and start moving with us.</p>
+
+            <div className="mt-6 space-y-4">
+              <label className="block">
+                <span className="text-sm font-semibold text-white/70">Full name</span>
+                <input
+                  type="text"
+                  placeholder="Your name"
+                  className="mt-2 w-full rounded-2xl border border-white/15 bg-black/50 px-5 py-4 text-base text-white outline-none transition-all duration-300 placeholder:text-white/30 focus:border-cyan-300/70"
+                />
+              </label>
+              <label className="block">
+                <span className="text-sm font-semibold text-white/70">Email</span>
+                <input
+                  type="email"
+                  placeholder="you@example.com"
+                  className="mt-2 w-full rounded-2xl border border-white/15 bg-black/50 px-5 py-4 text-base text-white outline-none transition-all duration-300 placeholder:text-white/30 focus:border-cyan-300/70"
+                />
+              </label>
+              <label className="block">
+                <span className="text-sm font-semibold text-white/70">Password</span>
+                <input
+                  type="password"
+                  placeholder="Create a password"
+                  className="mt-2 w-full rounded-2xl border border-white/15 bg-black/50 px-5 py-4 text-base text-white outline-none transition-all duration-300 placeholder:text-white/30 focus:border-cyan-300/70"
+                />
+              </label>
+            </div>
+
+            <button className="mt-6 w-full rounded-full bg-white px-8 py-4 text-xl font-bold text-black transition-all duration-300 hover:bg-white/90">
+              Create account
+            </button>
+            <button
+              onClick={() => setShowSignUpForm(false)}
+              className="mt-4 w-full rounded-full border border-white/20 px-8 py-3 text-sm font-semibold text-white/70 transition-all duration-300 hover:bg-white/10 hover:text-white"
+            >
+              Back to login options
+            </button>
+          </div>
         ) : (
           <div className="mt-auto w-full max-w-xl space-y-4">
-            <button className="w-full rounded-full border-2 border-white bg-white/5 px-8 py-4 text-2xl font-bold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/15">
+            <button
+              onClick={() => setShowSignUpForm(true)}
+              className="w-full rounded-full border-2 border-white bg-white/5 px-8 py-4 text-2xl font-bold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/15"
+            >
               Sign up with email
             </button>
             <button

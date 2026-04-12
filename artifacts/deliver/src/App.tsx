@@ -4,7 +4,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Home, Bell, Search, User, BarChart2, MapPin, PackageCheck, RadioTower, Truck, Settings, MoreHorizontal } from "lucide-react";
-import loginBackground from "@assets/IMG_8624_1775993424286.jpeg";
 
 const queryClient = new QueryClient();
 
@@ -99,11 +98,8 @@ function SplashScreen({ onComplete }: { onComplete: () => void }) {
 
 function LoginScreen({ onBack }: { onBack: () => void }) {
   return (
-    <div
-      className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-cover bg-center text-white"
-      style={{ backgroundImage: `url(${loginBackground})` }}
-    >
-      <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-slate-900/15 to-black/45" />
+    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-black text-white">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_15%,rgba(0,224,255,0.16),transparent_34%),radial-gradient(circle_at_50%_88%,rgba(247,119,55,0.18),transparent_30%)]" />
       <button
         onClick={onBack}
         className="absolute left-5 top-5 z-20 rounded-full border border-white/45 bg-black/15 px-5 py-2 text-sm font-semibold backdrop-blur-md transition-all duration-300 hover:bg-white/15"

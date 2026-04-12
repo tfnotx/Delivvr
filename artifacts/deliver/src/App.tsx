@@ -98,6 +98,7 @@ function SplashScreen({ onComplete }: { onComplete: () => void }) {
 
 function Dashboard() {
   const [activeTab, setActiveTab] = useState('home');
+  const [searchQuery, setSearchQuery] = useState('');
 
   const navItems = [
     { id: 'home', icon: Home, label: 'Home' },
@@ -202,6 +203,18 @@ function Dashboard() {
     ['Delivery · Trending', 'Fast drop-offs'],
   ];
 
+  const normalizedSearchQuery = searchQuery.trim().toLowerCase();
+  const filteredSearchNews = normalizedSearchQuery
+    ? searchNews.filter((item) =>
+        `${item.title} ${item.meta}`.toLowerCase().includes(normalizedSearchQuery)
+      )
+    : searchNews;
+  const filteredSearchTrends = normalizedSearchQuery
+    ? searchTrends.filter(([context, title]) =>
+        `${context} ${title}`.toLowerCase().includes(normalizedSearchQuery)
+      )
+    : searchTrends;
+
   return (
     <div className="flex flex-col h-[100dvh] w-full bg-black text-white overflow-hidden">
       <div className="h-[60px] flex items-center justify-between px-5 border-b border-white/10 z-10">
@@ -262,9 +275,14 @@ function Dashboard() {
               <div className="h-12 w-12 shrink-0 rounded-full bg-gradient-to-br from-cyan-300 via-blue-500 to-orange-400 p-[2px]">
                 <div className="flex h-full w-full items-center justify-center rounded-full bg-[#111827] text-sm font-black">DL</div>
               </div>
-              <div className="flex h-14 flex-1 items-center gap-3 rounded-full border border-white/15 bg-black px-5 text-white/45 shadow-inner shadow-white/5">
-                <Search size={25} />
-                <span className="text-2xl font-medium">Search</span>
+              <div className="flex h-12 flex-1 items-center gap-3 rounded-full border border-white/15 bg-black px-5 text-white/45 shadow-inner shadow-white/5">
+                <Search size={22} />
+                <input
+                  value={searchQuery}
+                  onChange={(event) => setSearchQuery(event.target.value)}
+                  placeholder="Search"
+                  className="w-full bg-transparent text-lg font-medium text-white outline-none placeholder:text-white/40"
+                />
               </div>
               <button className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-white transition-all duration-300 hover:bg-white/10">
                 <Settings size={29} />
@@ -275,7 +293,7 @@ function Dashboard() {
               {searchTabs.map((tab, index) => (
                 <button
                   key={tab}
-                  className={`relative py-4 text-left text-xl font-black transition-colors duration-300 sm:text-2xl ${
+                    className={`relative py-3 text-left text-base font-black transition-colors duration-300 sm:text-lg ${
                     index === 0 ? 'text-white' : 'text-white/35'
                   }`}
                 >
@@ -288,14 +306,14 @@ function Dashboard() {
             </div>
 
             <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-7">
-              <h2 className="text-3xl font-black tracking-tight">Today's News</h2>
-              <div className="mt-7 space-y-9">
-                {searchNews.map((item) => (
+              <h2 className="text-2xl font-black tracking-tight">Today's News</h2>
+              <div className="mt-6 space-y-7">
+                {filteredSearchNews.map((item) => (
                   <article key={item.title} className="group">
-                    <h3 className="max-w-4xl text-2xl font-black leading-tight text-white transition-colors duration-300 group-hover:text-cyan-100">
+                    <h3 className="max-w-4xl text-lg font-black leading-tight text-white transition-colors duration-300 group-hover:text-cyan-100 sm:text-xl">
                       {item.title}
                     </h3>
-                    <div className="mt-3 flex items-center gap-3 text-xl text-white/35">
+                    <div className="mt-3 flex items-center gap-3 text-sm text-white/35 sm:text-base">
                       <div className="flex -space-x-3">
                         {item.avatars.map((avatar, avatarIndex) => (
                           <div
@@ -316,13 +334,20 @@ function Dashboard() {
                 ))}
               </div>
 
-              <div className="mt-9 border-t border-white/15 pt-5">
-                <div className="space-y-7">
-                  {searchTrends.map(([context, title]) => (
+                {filteredSearchNews.length === 0 && filteredSearchTrends.length === 0 && (
+                  <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 text-center">
+                    <p className="text-base font-semibold text-white">No results found</p>
+                    <p className="mt-2 text-sm text-white/45">Try another delivery topic, route, or trend.</p>
+                  </div>
+                )}
+
+              <div className="mt-8 border-t border-white/15 pt-5">
+                <div className="space-y-6">
+                  {filteredSearchTrends.map(([context, title]) => (
                     <div key={title} className="flex items-start justify-between gap-5">
                       <div>
-                        <p className="text-xl font-medium text-white/35">{context}</p>
-                        <p className="mt-1 text-2xl font-black text-white">{title}</p>
+                        <p className="text-base font-medium text-white/35">{context}</p>
+                        <p className="mt-1 text-xl font-black text-white">{title}</p>
                       </div>
                       <button className="rounded-full p-2 text-white/45 transition-colors duration-300 hover:bg-white/10 hover:text-white">
                         <MoreHorizontal size={28} />

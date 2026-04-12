@@ -3,7 +3,7 @@ import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { Home, History, Search, User, BarChart2 } from "lucide-react";
+import { Home, Bell, Search, User, BarChart2, MapPin, PackageCheck, RadioTower, Truck } from "lucide-react";
 
 const queryClient = new QueryClient();
 
@@ -101,7 +101,7 @@ function Dashboard() {
 
   const navItems = [
     { id: 'home', icon: Home, label: 'Home' },
-    { id: 'history', icon: History, label: 'Notification' },
+    { id: 'notification', icon: Bell, label: 'Notification' },
     { id: 'search', icon: Search, label: 'Search' },
     { id: 'profile', icon: User, label: 'Profile' },
     { id: 'analytics', icon: BarChart2, label: 'Analytics' }
@@ -112,17 +112,81 @@ function Dashboard() {
       <div className="h-[60px] flex items-center justify-between px-5 border-b border-white/10 z-10">
         <div className="text-2xl font-black tracking-tighter">Deliver</div>
         <button 
-          onClick={() => alert('Login button clicked! 🚚')}
+          onClick={() => alert('Login button clicked!')}
           className="px-6 py-2 text-[15px] font-semibold text-white bg-transparent border-[1.5px] border-white/70 rounded-full cursor-pointer transition-all duration-300 hover:border-white hover:bg-white/10"
         >
           Login
         </button>
       </div>
 
-      <div className="flex-1 flex items-center justify-center p-5 text-center flex-col opacity-70">
-        <h2 className="text-3xl font-bold mb-4">Your Deliver Dashboard</h2>
-        <p className="text-xl font-light">(Home Feed / Map / Orders will go here)</p>
-        <p className="mt-4 text-sm font-medium tracking-widest text-[#00e0ff] uppercase">Currently viewing: {activeTab}</p>
+      <div className="flex-1 flex items-center justify-center p-5 text-center flex-col overflow-hidden">
+        <div className="relative w-full max-w-4xl rounded-[34px] border border-cyan-300/25 bg-white/[0.06] p-5 sm:p-7 shadow-[0_0_55px_rgba(0,224,255,0.18)] backdrop-blur-2xl">
+          <div className="absolute inset-0 rounded-[34px] bg-[radial-gradient(circle_at_20%_0%,rgba(0,224,255,0.24),transparent_30%),radial-gradient(circle_at_90%_15%,rgba(247,119,55,0.22),transparent_28%)] pointer-events-none" />
+          <div className="absolute -left-16 top-10 h-36 w-36 rounded-full bg-cyan-400/20 blur-3xl" />
+          <div className="absolute -right-16 bottom-6 h-36 w-36 rounded-full bg-orange-400/20 blur-3xl" />
+
+          <div className="relative grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="rounded-[28px] border border-white/10 bg-black/45 p-5 text-left">
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.35em] text-cyan-200/80">Live command panel</p>
+                  <h2 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">Deliver Dashboard</h2>
+                </div>
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-300/30 bg-cyan-300/10 text-cyan-200 shadow-[0_0_24px_rgba(0,224,255,0.25)]">
+                  <Truck size={28} />
+                </div>
+              </div>
+
+              <div className="mt-7 grid gap-3 sm:grid-cols-3">
+                <div className="rounded-2xl border border-white/10 bg-white/[0.07] p-4">
+                  <div className="flex items-center gap-2 text-cyan-200">
+                    <PackageCheck size={18} />
+                    <span className="text-xs uppercase tracking-widest">Active</span>
+                  </div>
+                  <p className="mt-3 text-3xl font-black">12</p>
+                  <p className="text-xs text-white/55">Orders moving now</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[0.07] p-4">
+                  <div className="flex items-center gap-2 text-orange-200">
+                    <MapPin size={18} />
+                    <span className="text-xs uppercase tracking-widest">Zone</span>
+                  </div>
+                  <p className="mt-3 text-3xl font-black">4.8 km</p>
+                  <p className="text-xs text-white/55">Nearest driver radius</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[0.07] p-4">
+                  <div className="flex items-center gap-2 text-emerald-200">
+                    <RadioTower size={18} />
+                    <span className="text-xs uppercase tracking-widest">Signal</span>
+                  </div>
+                  <p className="mt-3 text-3xl font-black">98%</p>
+                  <p className="text-xs text-white/55">Fleet connection</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-[28px] border border-cyan-300/15 bg-black/50 p-5 text-left">
+              <div className="flex items-center justify-between">
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-white/60">Notification feed</p>
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-300 shadow-[0_0_14px_rgba(110,231,183,0.9)]" />
+              </div>
+              <div className="mt-5 space-y-3">
+                {[
+                  ['Driver assigned', 'Van 27 is heading to pickup bay A3'],
+                  ['Route optimized', 'Fastest lane selected for downtown drop-off'],
+                  ['Package scanned', 'Cold-chain order cleared checkpoint']
+                ].map(([title, detail]) => (
+                  <div key={title} className="rounded-2xl border border-white/10 bg-white/[0.06] p-4">
+                    <p className="text-sm font-semibold text-white">{title}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-white/55">{detail}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <p className="relative mt-5 text-xs font-medium uppercase tracking-[0.35em] text-cyan-100/70">Currently viewing: {activeTab}</p>
+        </div>
       </div>
 
       <div className="h-[100px] bg-gradient-to-b from-white/10 to-white/5 backdrop-blur-[30px] border-t border-white/15 flex items-center justify-around px-5 relative z-10 gap-3 pb-safe">

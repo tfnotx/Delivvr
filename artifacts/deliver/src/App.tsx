@@ -101,7 +101,7 @@ function Dashboard() {
 
   const navItems = [
     { id: 'home', icon: Home, label: 'Home' },
-    { id: 'history', icon: History, label: 'History' },
+    { id: 'history', icon: History, label: 'Notification' },
     { id: 'search', icon: Search, label: 'Search' },
     { id: 'profile', icon: User, label: 'Profile' },
     { id: 'analytics', icon: BarChart2, label: 'Analytics' }

@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Home, Bell, Search, User, BarChart2, MapPin, PackageCheck, RadioTower, Truck, Settings, MoreHorizontal } from "lucide-react";
+import loginBackground from "@assets/IMG_8624_1775993424286.jpeg";
 
 const queryClient = new QueryClient();
 
@@ -96,9 +97,51 @@ function SplashScreen({ onComplete }: { onComplete: () => void }) {
   );
 }
 
+function LoginScreen({ onBack }: { onBack: () => void }) {
+  return (
+    <div
+      className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-cover bg-center text-white"
+      style={{ backgroundImage: `url(${loginBackground})` }}
+    >
+      <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-slate-900/15 to-black/45" />
+      <button
+        onClick={onBack}
+        className="absolute left-5 top-5 z-20 rounded-full border border-white/45 bg-black/15 px-5 py-2 text-sm font-semibold backdrop-blur-md transition-all duration-300 hover:bg-white/15"
+      >
+        Back
+      </button>
+
+      <div className="relative z-10 flex flex-1 flex-col items-center px-8 pb-8 pt-28 text-center">
+        <div className="mt-16">
+          <h1 className="font-serif text-5xl font-bold italic tracking-wide drop-shadow-lg sm:text-6xl">
+            Deliver
+          </h1>
+          <div className="mx-auto mt-8 h-px w-40 bg-white/85" />
+          <p className="mx-auto mt-7 max-w-md font-serif text-2xl italic leading-snug text-white drop-shadow-md sm:text-3xl">
+            Bringing humanity together
+          </p>
+        </div>
+
+        <div className="mt-auto w-full max-w-xl space-y-4">
+          <button className="w-full rounded-full border-2 border-white bg-white/5 px-8 py-4 text-2xl font-bold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/15">
+            Sign up with email
+          </button>
+          <button className="w-full rounded-full border-2 border-white bg-white/5 px-8 py-4 text-2xl font-bold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/15">
+            Sign in
+          </button>
+          <button className="w-full rounded-full bg-white px-8 py-4 text-2xl font-bold text-black transition-all duration-300 hover:bg-white/90">
+            Sign in with Apple
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Dashboard() {
   const [activeTab, setActiveTab] = useState('home');
   const [searchQuery, setSearchQuery] = useState('');
+  const [showLogin, setShowLogin] = useState(false);
 
   const navItems = [
     { id: 'home', icon: Home, label: 'Home' },
@@ -215,12 +258,16 @@ function Dashboard() {
       )
     : searchTrends;
 
+  if (showLogin) {
+    return <LoginScreen onBack={() => setShowLogin(false)} />;
+  }
+
   return (
     <div className="flex flex-col h-[100dvh] w-full bg-black text-white overflow-hidden">
       <div className="h-[60px] flex items-center justify-between px-5 border-b border-white/10 z-10">
         <div className="text-2xl font-black tracking-tighter">Deliver</div>
         <button 
-          onClick={() => alert('Login button clicked!')}
+          onClick={() => setShowLogin(true)}
           className="px-6 py-2 text-[15px] font-semibold text-white bg-transparent border-[1.5px] border-white/70 rounded-full cursor-pointer transition-all duration-300 hover:border-white hover:bg-white/10"
         >
           Login

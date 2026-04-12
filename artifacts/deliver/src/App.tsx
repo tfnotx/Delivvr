@@ -3,7 +3,7 @@ import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { Home, Bell, Search, User, BarChart2, MapPin, PackageCheck, RadioTower, Truck } from "lucide-react";
+import { Home, Bell, Search, User, BarChart2, MapPin, PackageCheck, RadioTower, Truck, Settings, MoreHorizontal } from "lucide-react";
 
 const queryClient = new QueryClient();
 
@@ -176,6 +176,32 @@ function Dashboard() {
     }
   ];
 
+  const searchTabs = ['For You', 'Trending', 'News', 'Sports'];
+
+  const searchNews = [
+    {
+      title: 'Express couriers expand night routes across central dispatch zones',
+      meta: 'Trending now · Delivery · 8.3K posts',
+      avatars: ['EC', 'DR'],
+    },
+    {
+      title: 'Autonomous routing system cuts same-day drop-off delays by 18%',
+      meta: '22 hours ago · Logistics · 3.9K posts',
+      avatars: ['AI', 'RT'],
+    },
+    {
+      title: 'Union riders pilot new cold-chain lockers for restaurant pickups',
+      meta: '11 hours ago · Fleet · 32K posts',
+      avatars: ['UR', 'CL'],
+    },
+  ];
+
+  const searchTrends = [
+    ['Trending in Nigeria', 'Timini'],
+    ['Music · Trending', 'Big Wiz'],
+    ['Delivery · Trending', 'Fast drop-offs'],
+  ];
+
   return (
     <div className="flex flex-col h-[100dvh] w-full bg-black text-white overflow-hidden">
       <div className="h-[60px] flex items-center justify-between px-5 border-b border-white/10 z-10">
@@ -228,6 +254,83 @@ function Dashboard() {
                   </div>
                 </section>
               ))}
+            </div>
+          </div>
+        ) : activeTab === 'search' ? (
+          <div className="relative flex h-full w-full max-w-5xl flex-col overflow-hidden rounded-[34px] border border-white/10 bg-black text-left shadow-[0_0_55px_rgba(0,224,255,0.12)]">
+            <div className="flex items-center gap-4 px-4 py-4 sm:px-7">
+              <div className="h-12 w-12 shrink-0 rounded-full bg-gradient-to-br from-cyan-300 via-blue-500 to-orange-400 p-[2px]">
+                <div className="flex h-full w-full items-center justify-center rounded-full bg-[#111827] text-sm font-black">DL</div>
+              </div>
+              <div className="flex h-14 flex-1 items-center gap-3 rounded-full border border-white/15 bg-black px-5 text-white/45 shadow-inner shadow-white/5">
+                <Search size={25} />
+                <span className="text-2xl font-medium">Search</span>
+              </div>
+              <button className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-white transition-all duration-300 hover:bg-white/10">
+                <Settings size={29} />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-4 border-b border-white/10 px-4 sm:px-7">
+              {searchTabs.map((tab, index) => (
+                <button
+                  key={tab}
+                  className={`relative py-4 text-left text-xl font-black transition-colors duration-300 sm:text-2xl ${
+                    index === 0 ? 'text-white' : 'text-white/35'
+                  }`}
+                >
+                  {tab}
+                  {index === 0 && (
+                    <span className="absolute bottom-0 left-0 h-1.5 w-24 rounded-full bg-sky-400 shadow-[0_0_16px_rgba(56,189,248,0.7)]" />
+                  )}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-7">
+              <h2 className="text-3xl font-black tracking-tight">Today's News</h2>
+              <div className="mt-7 space-y-9">
+                {searchNews.map((item) => (
+                  <article key={item.title} className="group">
+                    <h3 className="max-w-4xl text-2xl font-black leading-tight text-white transition-colors duration-300 group-hover:text-cyan-100">
+                      {item.title}
+                    </h3>
+                    <div className="mt-3 flex items-center gap-3 text-xl text-white/35">
+                      <div className="flex -space-x-3">
+                        {item.avatars.map((avatar, avatarIndex) => (
+                          <div
+                            key={`${item.title}-${avatar}`}
+                            className={`flex h-10 w-10 items-center justify-center rounded-full border-2 border-black text-[11px] font-black text-white ${
+                              avatarIndex === 0
+                                ? 'bg-gradient-to-br from-cyan-300 to-blue-700'
+                                : 'bg-gradient-to-br from-orange-300 to-pink-700'
+                            }`}
+                          >
+                            {avatar}
+                          </div>
+                        ))}
+                      </div>
+                      <span>{item.meta}</span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+
+              <div className="mt-9 border-t border-white/15 pt-5">
+                <div className="space-y-7">
+                  {searchTrends.map(([context, title]) => (
+                    <div key={title} className="flex items-start justify-between gap-5">
+                      <div>
+                        <p className="text-xl font-medium text-white/35">{context}</p>
+                        <p className="mt-1 text-2xl font-black text-white">{title}</p>
+                      </div>
+                      <button className="rounded-full p-2 text-white/45 transition-colors duration-300 hover:bg-white/10 hover:text-white">
+                        <MoreHorizontal size={28} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         ) : (

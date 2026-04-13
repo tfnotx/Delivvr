@@ -226,6 +226,7 @@ function ProfileSection() {
   const [profileTab, setProfileTab] = useState('delivery');
   const [deliveryTab, setDeliveryTab] = useState('mine');
   const [profileSearch, setProfileSearch] = useState('');
+  const [connectionView, setConnectionView] = useState<'followers' | 'following' | null>(null);
   const [profile, setProfile] = useState({
     displayName: 'almawontmiss',
     username: '@almawontmiss',
@@ -278,13 +279,25 @@ function ProfileSection() {
 
   const saved = deliveries.slice(0, 2);
   const liked = deliveries.slice(1);
-  const followers = ['rider27', 'routehq', 'stylebuyer', 'lekkihub', 'dropmate', 'cityrunner'];
-  const following = ['dispatchlive', 'dailyfashion', 'expresshub', 'creatorstore'];
+  const followers = [
+    { name: 'Rider 27', username: '@rider27', note: 'Express driver • 248 successful drops', initials: 'R2' },
+    { name: 'Route HQ', username: '@routehq', note: 'Smart route updates and dispatch alerts', initials: 'RH' },
+    { name: 'Style Buyer', username: '@stylebuyer', note: 'Fashion customer • same-day pickup fan', initials: 'SB' },
+    { name: 'Lekki Hub', username: '@lekkihub', note: 'Local pickup station and delivery desk', initials: 'LH' },
+    { name: 'Dropmate', username: '@dropmate', note: 'Package tracker and fleet partner', initials: 'DM' },
+    { name: 'City Runner', username: '@cityrunner', note: 'Fast city courier across downtown routes', initials: 'CR' }
+  ];
+  const following = [
+    { name: 'Dispatch Live', username: '@dispatchlive', note: 'Real-time operation room updates', initials: 'DL' },
+    { name: 'Daily Fashion', username: '@dailyfashion', note: 'Creator drops and style shipments', initials: 'DF' },
+    { name: 'Express Hub', username: '@expresshub', note: 'Same-day logistics and pickup slots', initials: 'EH' },
+    { name: 'Creator Store', username: '@creatorstore', note: 'Storefront for creator-led deliveries', initials: 'CS' }
+  ];
   const profileStats = [
-    [deliveries.length.toLocaleString(), 'Delivers'],
-    [deliveries.reduce((total, delivery) => total + delivery.likes, 0).toLocaleString(), 'Likes'],
-    [followers.length.toLocaleString(), 'Followers'],
-    [following.length.toLocaleString(), 'Following']
+    { value: deliveries.length.toLocaleString(), label: 'Delivers' },
+    { value: deliveries.reduce((total, delivery) => total + delivery.likes, 0).toLocaleString(), label: 'Likes' },
+    { value: followers.length.toLocaleString(), label: 'Followers', view: 'followers' as const },
+    { value: following.length.toLocaleString(), label: 'Following', view: 'following' as const }
   ];
   const searchableItems = [...deliveries, ...replies].filter((item) =>
     `${item.title} ${item.detail}`.toLowerCase().includes(profileSearch.trim().toLowerCase())
@@ -324,6 +337,43 @@ function ProfileSection() {
     </div>
   );
 
+  const renderConnectionList = (title: string, users: typeof followers) => (
+    <div>
+      <div className="flex items-center gap-3 border-b border-zinc-800 px-5 py-4">
+        <button
+          onClick={() => setConnectionView(null)}
+          className="rounded-full p-2 transition-all duration-300 hover:bg-zinc-900"
+        >
+          <ArrowLeft size={21} />
+        </button>
+        <div>
+          <h2 className="text-xl font-black">{title}</h2>
+          <p className="text-xs text-zinc-500">{users.length} people</p>
+        </div>
+      </div>
+      <div className="divide-y divide-zinc-800">
+        {users.map((user) => (
+          <article key={user.username} className="flex items-center gap-4 p-5 transition-all duration-300 hover:bg-zinc-900/70">
+            <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-cyan-300 via-emerald-400 to-orange-300 text-sm font-black text-black">
+              {user.initials}
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2">
+                <p className="truncate font-black text-white">{user.name}</p>
+                <Check size={15} className="shrink-0 text-emerald-400" />
+              </div>
+              <p className="text-sm text-zinc-500">{user.username}</p>
+              <p className="mt-1 text-sm leading-snug text-zinc-400">{user.note}</p>
+            </div>
+            <button className="rounded-full border border-zinc-600 px-4 py-2 text-xs font-bold transition-all duration-300 hover:border-white hover:bg-white hover:text-black">
+              View
+            </button>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+
   return (
     <div className="h-full w-full max-w-3xl overflow-hidden rounded-[30px] border border-zinc-800 bg-[#0a0a0a] text-left text-white shadow-[0_0_45px_rgba(0,224,255,0.08)]">
       <div className="flex items-center justify-between border-b border-zinc-800 bg-[#0a0a0a] px-5 py-3">
@@ -339,7 +389,11 @@ function ProfileSection() {
       </div>
 
       <div className="h-[calc(100%-57px)] overflow-y-auto">
-        {isEditing ? (
+        {connectionView === 'followers' ? (
+          renderConnectionList('Followers', followers)
+        ) : connectionView === 'following' ? (
+          renderConnectionList('Following', following)
+        ) : isEditing ? (
           <div className="p-6">
             <h2 className="text-2xl font-black">Edit Profile</h2>
             <div className="mt-6 rounded-3xl bg-zinc-900 p-5">
@@ -399,11 +453,17 @@ function ProfileSection() {
 
               <div className="mt-6 rounded-2xl bg-zinc-900 p-4">
                 <div className="grid grid-cols-4 gap-4 text-center">
-                  {profileStats.map(([value, label]) => (
-                    <div key={label}>
-                      <p className="text-xl font-black">{value}</p>
-                      <p className="text-xs text-zinc-400">{label}</p>
-                    </div>
+                  {profileStats.map((stat) => (
+                    <button
+                      key={stat.label}
+                      onClick={() => stat.view && setConnectionView(stat.view)}
+                      className={`rounded-xl py-2 transition-all duration-300 ${
+                        stat.view ? 'cursor-pointer hover:bg-zinc-800' : 'cursor-default'
+                      }`}
+                    >
+                      <p className="text-xl font-black">{stat.value}</p>
+                      <p className="text-xs text-zinc-400">{stat.label}</p>
+                    </button>
                   ))}
                 </div>
               </div>

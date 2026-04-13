@@ -240,19 +240,19 @@ function ProfileSection() {
       title: 'Morning delivery run completed across Lekki route.',
       meta: 'iPhone • 12m',
       detail: '12 parcels delivered, 2 priority drop-offs completed ahead of ETA.',
-      stat: '245 likes'
+      likes: 245
     },
     {
       title: 'New lifestyle drop is moving through the city today.',
       meta: 'Android • 1h',
       detail: 'Fashion boxes, creator packs, and same-day requests are live.',
-      stat: '89 likes'
+      likes: 89
     },
     {
       title: 'Weekend store pickup slots are now open.',
       meta: 'Web • 4h',
       detail: 'Book a pickup, track it, and keep your buyers updated in real time.',
-      stat: '132 likes'
+      likes: 132
     }
   ];
 
@@ -278,6 +278,14 @@ function ProfileSection() {
 
   const saved = deliveries.slice(0, 2);
   const liked = deliveries.slice(1);
+  const followers = ['rider27', 'routehq', 'stylebuyer', 'lekkihub', 'dropmate', 'cityrunner'];
+  const following = ['dispatchlive', 'dailyfashion', 'expresshub', 'creatorstore'];
+  const profileStats = [
+    [deliveries.length.toLocaleString(), 'Delivers'],
+    [deliveries.reduce((total, delivery) => total + delivery.likes, 0).toLocaleString(), 'Likes'],
+    [followers.length.toLocaleString(), 'Followers'],
+    [following.length.toLocaleString(), 'Following']
+  ];
   const searchableItems = [...deliveries, ...replies].filter((item) =>
     `${item.title} ${item.detail}`.toLowerCase().includes(profileSearch.trim().toLowerCase())
   );
@@ -308,7 +316,7 @@ function ProfileSection() {
               </div>
               <p className="mt-2 text-sm font-semibold leading-snug text-white">{item.title}</p>
               <p className="mt-2 text-sm leading-relaxed text-zinc-400">{item.detail}</p>
-              {'stat' in item && <p className="mt-3 text-xs font-semibold uppercase tracking-widest text-zinc-500">{item.stat}</p>}
+              {'likes' in item && <p className="mt-3 text-xs font-semibold uppercase tracking-widest text-zinc-500">{item.likes.toLocaleString()} likes</p>}
             </div>
           </div>
         </article>
@@ -391,12 +399,7 @@ function ProfileSection() {
 
               <div className="mt-6 rounded-2xl bg-zinc-900 p-4">
                 <div className="grid grid-cols-4 gap-4 text-center">
-                  {[
-                    ['0', 'Delivers'],
-                    ['0', 'Likes'],
-                    ['0', 'Followers'],
-                    ['0', 'Following']
-                  ].map(([value, label]) => (
+                  {profileStats.map(([value, label]) => (
                     <div key={label}>
                       <p className="text-xl font-black">{value}</p>
                       <p className="text-xs text-zinc-400">{label}</p>

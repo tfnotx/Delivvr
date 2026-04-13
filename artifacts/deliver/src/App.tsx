@@ -3,7 +3,7 @@ import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { Home, Bell, Search, User, BarChart2, MapPin, PackageCheck, RadioTower, Truck, Settings, MoreHorizontal } from "lucide-react";
+import { Home, Bell, Search, User, BarChart2, MapPin, PackageCheck, RadioTower, Truck, Settings, MoreHorizontal, ArrowLeft, Share2, Check, Bookmark, Heart, Play, Edit3 } from "lucide-react";
 
 const queryClient = new QueryClient();
 
@@ -215,6 +215,279 @@ function LoginScreen({ onBack }: { onBack: () => void }) {
               Sign in with Apple
             </button>
           </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function ProfileSection() {
+  const [isEditing, setIsEditing] = useState(false);
+  const [profileTab, setProfileTab] = useState('delivery');
+  const [deliveryTab, setDeliveryTab] = useState('mine');
+  const [profileSearch, setProfileSearch] = useState('');
+  const [profile, setProfile] = useState({
+    displayName: 'almawontmiss',
+    username: '@almawontmiss',
+    bio: 'Just here to miss nothing\nDaily drops • Fashion • Lifestyle • Vibes only',
+    dob: '2000-01-15',
+    signupYear: '2024'
+  });
+  const [draftProfile, setDraftProfile] = useState(profile);
+
+  const deliveries = [
+    {
+      title: 'Morning delivery run completed across Lekki route.',
+      meta: 'iPhone • 12m',
+      detail: '12 parcels delivered, 2 priority drop-offs completed ahead of ETA.',
+      stat: '245 likes'
+    },
+    {
+      title: 'New lifestyle drop is moving through the city today.',
+      meta: 'Android • 1h',
+      detail: 'Fashion boxes, creator packs, and same-day requests are live.',
+      stat: '89 likes'
+    },
+    {
+      title: 'Weekend store pickup slots are now open.',
+      meta: 'Web • 4h',
+      detail: 'Book a pickup, track it, and keep your buyers updated in real time.',
+      stat: '132 likes'
+    }
+  ];
+
+  const replies = [
+    {
+      title: 'Replied to Route HQ',
+      meta: '2h',
+      detail: 'Confirmed the rider can switch from gate A to gate B for faster access.'
+    },
+    {
+      title: 'Replied to Customer Care',
+      meta: '7h',
+      detail: 'Shared delivery proof and updated the buyer with a new ETA.'
+    }
+  ];
+
+  const storeItems = [
+    ['Creator Pack', 'Fashion • 24 deliveries', 'from-emerald-300 to-cyan-600'],
+    ['Daily Drop', 'Lifestyle • 18 deliveries', 'from-orange-300 to-pink-600'],
+    ['Vibes Box', 'Limited • 9 deliveries', 'from-violet-300 to-blue-600'],
+    ['Express Run', 'Same day • 31 deliveries', 'from-yellow-300 to-orange-600']
+  ];
+
+  const saved = deliveries.slice(0, 2);
+  const liked = deliveries.slice(1);
+  const searchableItems = [...deliveries, ...replies].filter((item) =>
+    `${item.title} ${item.detail}`.toLowerCase().includes(profileSearch.trim().toLowerCase())
+  );
+
+  const openEdit = () => {
+    setDraftProfile(profile);
+    setIsEditing(true);
+  };
+
+  const saveProfile = () => {
+    setProfile(draftProfile);
+    setIsEditing(false);
+  };
+
+  const renderDeliveryList = (items: typeof deliveries) => (
+    <div className="divide-y divide-zinc-800">
+      {items.map((item) => (
+        <article key={item.title} className="p-5 transition-all duration-300 hover:bg-zinc-900/70">
+          <div className="flex gap-4">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-300 to-cyan-500 text-sm font-black text-black">
+              AW
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="font-bold text-white">{profile.displayName}</p>
+                <Check size={16} className="text-emerald-400" />
+                <span className="text-sm text-zinc-500">{item.meta}</span>
+              </div>
+              <p className="mt-2 text-sm font-semibold leading-snug text-white">{item.title}</p>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-400">{item.detail}</p>
+              {'stat' in item && <p className="mt-3 text-xs font-semibold uppercase tracking-widest text-zinc-500">{item.stat}</p>}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+
+  return (
+    <div className="h-full w-full max-w-3xl overflow-hidden rounded-[30px] border border-zinc-800 bg-[#0a0a0a] text-left text-white shadow-[0_0_45px_rgba(0,224,255,0.08)]">
+      <div className="flex items-center justify-between border-b border-zinc-800 bg-[#0a0a0a] px-5 py-3">
+        <button className="rounded-full p-2 transition-all duration-300 hover:bg-zinc-900">
+          <ArrowLeft size={22} />
+        </button>
+        <div className="flex-1 text-center">
+          <h1 className="text-xl font-black tracking-tight">{profile.displayName}</h1>
+        </div>
+        <button className="rounded-full p-2 transition-all duration-300 hover:bg-zinc-900">
+          <Share2 size={22} />
+        </button>
+      </div>
+
+      <div className="h-[calc(100%-57px)] overflow-y-auto">
+        {isEditing ? (
+          <div className="p-6">
+            <h2 className="text-2xl font-black">Edit Profile</h2>
+            <div className="mt-6 rounded-3xl bg-zinc-900 p-5">
+              {[
+                ['Display Name', 'displayName', 'text'],
+                ['Username', 'username', 'text'],
+                ['Date of Birth', 'dob', 'date'],
+                ['Signup Year', 'signupYear', 'number']
+              ].map(([label, key, type]) => (
+                <label key={key} className="mb-4 block">
+                  <span className="text-xs font-bold uppercase tracking-wider text-zinc-400">{label}</span>
+                  <input
+                    type={type}
+                    value={draftProfile[key as keyof typeof draftProfile]}
+                    disabled={key === 'signupYear'}
+                    onChange={(event) => setDraftProfile({ ...draftProfile, [key]: event.target.value })}
+                    className="mt-2 w-full rounded-xl border border-zinc-700 bg-black px-4 py-3 text-white outline-none transition-all duration-300 focus:border-emerald-400 disabled:cursor-not-allowed disabled:opacity-60"
+                  />
+                </label>
+              ))}
+              <label className="block">
+                <span className="text-xs font-bold uppercase tracking-wider text-zinc-400">Bio</span>
+                <textarea
+                  value={draftProfile.bio}
+                  onChange={(event) => setDraftProfile({ ...draftProfile, bio: event.target.value })}
+                  className="mt-2 min-h-24 w-full rounded-xl border border-zinc-700 bg-black px-4 py-3 text-white outline-none transition-all duration-300 focus:border-emerald-400"
+                />
+              </label>
+              <div className="mt-5 grid grid-cols-2 gap-3">
+                <button onClick={saveProfile} className="rounded-xl bg-emerald-400 px-4 py-3 font-bold text-black transition-all duration-300 hover:bg-emerald-500">
+                  Save Changes
+                </button>
+                <button onClick={() => setIsEditing(false)} className="rounded-xl bg-zinc-800 px-4 py-3 font-bold text-white transition-all duration-300 hover:bg-zinc-700">
+                  Cancel
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <>
+            <div className="border-b border-zinc-800 px-6 pb-6 pt-6">
+              <div className="flex items-end gap-4">
+                <div className="flex h-28 w-28 shrink-0 items-center justify-center rounded-full border-4 border-red-500 bg-gradient-to-br from-lime-200 to-emerald-500 text-4xl font-black text-black">
+                  AW
+                </div>
+                <div className="mb-2 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="text-3xl font-black">{profile.displayName}</h2>
+                    <Check size={21} className="text-emerald-400" />
+                    <span className="rounded border border-zinc-600 px-2 py-1 text-[9px] text-zinc-500">Joined {profile.signupYear}</span>
+                  </div>
+                  <p className="text-zinc-400">{profile.username} • Creator</p>
+                </div>
+              </div>
+
+              <p className="mt-5 whitespace-pre-line leading-relaxed text-zinc-300">{profile.bio}</p>
+
+              <div className="mt-6 rounded-2xl bg-zinc-900 p-4">
+                <div className="grid grid-cols-4 gap-4 text-center">
+                  {[
+                    ['0', 'Delivers'],
+                    ['0', 'Likes'],
+                    ['0', 'Followers'],
+                    ['0', 'Following']
+                  ].map(([value, label]) => (
+                    <div key={label}>
+                      <p className="text-xl font-black">{value}</p>
+                      <p className="text-xs text-zinc-400">{label}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <button onClick={openEdit} className="mt-6 flex w-full items-center justify-center gap-2 rounded-full border border-zinc-600 px-6 py-2 text-sm font-bold transition-all duration-300 hover:border-white">
+                <Edit3 size={16} />
+                Edit Profile
+              </button>
+            </div>
+
+            <div className="grid grid-cols-4 border-b border-zinc-800">
+              {[
+                ['delivery', 'Delivery', Truck],
+                ['flap', 'Flap', Bookmark],
+                ['likes', 'Likes', Heart],
+                ['search', 'Search', Search]
+              ].map(([id, label, Icon]) => (
+                <button
+                  key={id as string}
+                  onClick={() => setProfileTab(id as string)}
+                  className={`flex items-center justify-center gap-1 border-b-4 py-4 text-sm font-bold transition-all duration-300 ${
+                    profileTab === id ? 'border-red-500 text-white' : 'border-transparent text-zinc-500'
+                  }`}
+                >
+                  <Icon size={16} />
+                  <span className="hidden sm:inline">{label as string}</span>
+                </button>
+              ))}
+            </div>
+
+            {profileTab === 'delivery' && (
+              <>
+                <div className="grid grid-cols-3 border-b border-zinc-800 px-5">
+                  {[
+                    ['mine', 'My Deliveries'],
+                    ['replied', 'Replied'],
+                    ['store', 'Store']
+                  ].map(([id, label]) => (
+                    <button
+                      key={id}
+                      onClick={() => setDeliveryTab(id)}
+                      className={`border-b-2 py-4 text-sm font-bold transition-all duration-300 ${
+                        deliveryTab === id ? 'border-blue-500 text-white' : 'border-transparent text-zinc-500'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+
+                {deliveryTab === 'mine' && renderDeliveryList(deliveries)}
+                {deliveryTab === 'replied' && renderDeliveryList(replies)}
+                {deliveryTab === 'store' && (
+                  <div className="grid grid-cols-1 gap-4 p-6 sm:grid-cols-2">
+                    {storeItems.map(([title, meta, accent]) => (
+                      <div key={title} className={`group relative aspect-[9/16] overflow-hidden rounded-[20px] bg-gradient-to-br ${accent} transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(34,197,94,0.25)]`}>
+                        <div className="absolute inset-0 bg-black/20" />
+                        <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/20 backdrop-blur-md">
+                            <Play size={26} fill="white" />
+                          </div>
+                        </div>
+                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-4">
+                          <p className="text-lg font-black">{title}</p>
+                          <p className="text-xs text-zinc-300">{meta}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
+
+            {profileTab === 'flap' && renderDeliveryList(saved)}
+            {profileTab === 'likes' && renderDeliveryList(liked)}
+            {profileTab === 'search' && (
+              <div className="p-6">
+                <input
+                  value={profileSearch}
+                  onChange={(event) => setProfileSearch(event.target.value)}
+                  placeholder="Search deliveries, users, and more..."
+                  className="mb-4 w-full rounded-[20px] border border-zinc-700 bg-zinc-900 px-4 py-3 text-white outline-none transition-all duration-300 placeholder:text-zinc-500 focus:border-emerald-400"
+                />
+                {renderDeliveryList(searchableItems)}
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>
@@ -488,6 +761,8 @@ function Dashboard() {
               </div>
             </div>
           </div>
+        ) : activeTab === 'profile' ? (
+          <ProfileSection />
         ) : (
         <div className="relative w-full max-w-4xl rounded-[34px] border border-cyan-300/25 bg-white/[0.06] p-5 sm:p-7 shadow-[0_0_55px_rgba(0,224,255,0.18)] backdrop-blur-2xl">
           <div className="absolute inset-0 rounded-[34px] bg-[radial-gradient(circle_at_20%_0%,rgba(0,224,255,0.24),transparent_30%),radial-gradient(circle_at_90%_15%,rgba(247,119,55,0.22),transparent_28%)] pointer-events-none" />

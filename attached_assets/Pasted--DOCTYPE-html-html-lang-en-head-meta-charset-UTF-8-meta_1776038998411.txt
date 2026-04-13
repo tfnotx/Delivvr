@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile • almawontmiss</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background: #0a0a0a !important;
+      color: #fff;
+      font-family: system-ui, -apple-system, sans-serif;
+      height: 100%;
+      width: 100%;
+    }
+
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border: 4px solid #ef4444;
+    }
+
+    .delivery {
+      transition: all 0.2s;
+    }
+
+    .delivery:hover {
+      background: rgba(26, 26, 26, 0.8);
+    }
+
+    .device-badge {
+      display: inline-block;
+      font-size: 11px;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    .signup-year {
+      font-size: 9px;
+      color: #666;
+      margin-left: 8px;
+      padding: 2px 6px;
+      border: 0.5px solid #444;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .store-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 9/16;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .store-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.3);
+    }
+
+    .store-card-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      padding: 16px;
+      color: white;
+    }
+
+    .store-card-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .store-card-meta {
+      font-size: 12px;
+      color: #d1d5db;
+    }
+
+    .play-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 50px;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .store-card:hover .play-icon {
+      opacity: 1;
+    }
+
+    .tab-active {
+      border-bottom-color: #ef4444;
+      color: white;
+    }
+
+    .tab-inactive {
+      color: #666;
+      border-bottom-color: transparent;
+    }
+
+    .bg-unified {
+      background: #0a0a0a;
+    }
+
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      padding: 24px;
+    }
+
+    .reply-highlight {
+      border-left: 4px solid #3b82f6;
+      background: #1a2a3a;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 20px;
+      padding: 12px 16px;
+      color: white;
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: #22c55e;
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.1);
+    }
+
+    .search-highlight {
+      background: rgba(34, 197, 94, 0.1);
+      color: #22c55e;
+    }
+
+    .edit-profile-form {
+      background: #1a1a1a;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #aaa;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: #0a0a0a;
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: white;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #22c55e;
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .form-actions button {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-save {
+      background: #22c55e;
+      color: black;
+    }
+
+    .btn-save:hover {
+      background: #16a34a;
+    }
+
+    .btn-cancel {
+      background: #333;
+      color: white;
+    }
+
+    .btn-cancel:hover {
+      background: #444;
+    }
+
+    @media (max-width: 640px) {
+      .store-grid {
+        grid-template-columns: repeat(1, 1fr);
+      }
+    }
+  </style>
+</head>
+<body class="bg-unified min-h-screen pb-24">
+  <div class="max-w-2xl mx-auto bg-unified">
+
+    <!-- Top Navigation Bar -->
+    <div class="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-unified sticky top-0 z-50">
+      <button onclick="goBack()" class="text-white text-2xl p-2 hover:bg-zinc-900 rounded-full transition">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <div class="text-center flex-1" id="nav-title">
+        <h1 class="font-bold text-2xl tracking-tight">almawontmiss</h1>
+      </div>
+      <button onclick="shareProfile()" class="text-white text-2xl p-2 hover:bg-zinc-900 rounded-full transition">
+        <i class="fas fa-share"></i>
+      </button>
+    </div>
+
+    <!-- Profile View (Hidden when editing) -->
+    <div id="profile-view">
+      <!-- Profile Header Section -->
+      <div class="px-6 pt-6 pb-6 bg-unified border-b border-zinc-800">
+        <div class="flex items-end gap-4 mb-4">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 110'%3E%3Crect fill='%2390EE90' width='110' height='110'/%3E%3Ctext x='55' y='65' font-size='70' text-anchor='middle' dominant-baseline='middle'%3E🥑%3C/text%3E%3C/svg%3E" alt="almawontmiss" 
+               class="avatar rounded-full object-cover">
+          <div class="mb-2">
+            <div class="flex items-center gap-2">
+              <h2 class="text-3xl font-bold" id="display-name">almawontmiss</h2>
+              <span class="text-emerald-400 text-xl">✓</span>
+              <span class="signup-year" id="signup-year-badge">Joined 2024</span>
+            </div>
+            <p class="text-zinc-400" id="display-username">@almawontmiss • Creator</p>
+          </div>
+        </div>
+
+        <div class="mt-4 text-zinc-300 leading-relaxed mb-6" id="display-bio">
+          Just here to miss nothing 🔥<br>
+          Daily drops • Fashion • Lifestyle • Vibes only
+        </div>
+
+        <!-- Stats Box -->
+        <div class="bg-zinc-900 rounded-2xl p-4 mb-6">
+          <div class="grid grid-cols-4 gap-4 text-center">
+            <div>
+              <div class="text-xl font-bold" id="delivers-count">0</div>
+              <div class="text-xs text-zinc-400">Delivers</div>
+            </div>
+            <div>
+              <div class="text-xl font-bold" id="likes-count">0</div>
+              <div class="text-xs text-zinc-400">Likes</div>
+            </div>
+            <div>
+              <div class="text-xl font-bold" id="followers-count">0</div>
+              <div class="text-xs text-zinc-400">Followers</div>
+            </div>
+            <div>
+              <div class="text-xl font-bold" id="following-count">0</div>
+              <div class="text-xs text-zinc-400">Following</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Edit Profile Button -->
+        <button onclick="openEditProfile()" 
+                class="w-full border border-zinc-600 hover:border-white px-6 py-2 rounded-full text-sm font-bold transition bg-unified">
+          Edit Profile
+        </button>
+      </div>
+
+      <!-- Tabs Navigation -->
+      <div class="flex border-b border-zinc-800 sticky top-16 z-40 bg-unified overflow-x-auto">
+        <button onclick="switchTab(0)" id="tab-0"
+                class="flex-1 py-4 font-bold tab-active border-b-4 text-center whitespace-nowrap">
+          Delivery
+        </button>
+        <button onclick="switchTab(1)" id="tab-1"
+                class="flex-1 py-4 font-bold tab-inactive border-b-4 text-center whitespace-nowrap">
+          <i class="fas fa-bookmark"></i> Flap
+        </button>
+        <button onclick="switchTab(2)" id="tab-2"
+                class="flex-1 py-4 font-bold tab-inactive border-b-4 text-center whitespace-nowrap">
+          <i class="fas fa-heart"></i> Likes
+        </button>
+        <button onclick="switchTab(3)" id="tab-3"
+                class="flex-1 py-4 font-bold tab-inactive border-b-4 text-center whitespace-nowrap text-xl">
+          🔍
+        </button>
+      </div>
+
+      <!-- Sub-Tabs for Delivery -->
+      <div id="delivery-tab" class="tab-content bg-unified">
+        <div class="flex border-b border-zinc-800 px-6 sticky top-28 z-30 bg-unified overflow-x-auto">
+          <button onclick="switchDeliveryTab(0)" id="delivery-subtab-0"
+                  class="flex-1 py-4 font-bold border-b-2 border-blue-500 text-white whitespace-nowrap">
+            My Deliveries
+          </button>
+          <button onclick="switchDeliveryTab(1)" id="delivery-subtab-1"
+                  class="flex-1 py-4 font-bold text-zinc-400 border-b-2 border-transparent whitespace-nowrap">
+            Replied
+          </button>
+          <button onclick="switchDeliveryTab(2)" id="delivery-subtab-2"
+                  class="flex-1 py-4 font-bold text-zinc-400 border-b-2 border-transparent whitespace-nowrap">
+            Store
+          </button>
+        </div>
+
+        <!-- My Deliveries Section -->
+        <div id="my-deliveries" class="tab-content bg-unified divide-y divide-zinc-800">
+          <div id="feed" class="bg-unified"></div>
+        </div>
+
+        <!-- Replied Section -->
+        <div id="replied-section" class="hidden bg-unified divide-y divide-zinc-800">
+          <div id="replies-feed" class="bg-unified"></div>
+        </div>
+
+        <!-- Store Section with Video/Picture Cards -->
+        <div id="store-section" class="hidden bg-unified">
+          <div class="store-grid" id="store-grid">
+            <!-- Store items will be generated here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Flap Tab (Bookmarked Deliveries) -->
+      <div id="flap-tab" class="hidden tab-content bg-unified divide-y divide-zinc-800">
+        <div id="flap-feed" class="bg-unified"></div>
+      </div>
+
+      <!-- Likes Tab (Liked Deliveries) -->
+      <div id="likes-tab" class="hidden tab-content bg-unified divide-y divide-zinc-800">
+        <div id="likes-feed" class="bg-unified"></div>
+      </div>
+
+      <!-- Search Tab -->
+      <div id="search-tab" class="hidden tab-content p-6 bg-unified">
+        <input type="text" id="search-input" class="search-input" placeholder="Search deliveries, users, and more..." onkeyup="performSearch()">
+        <div id="search-results" class="divide-y divide-zinc-800"></div>
+      </div>
+    </div>
+
+    <!-- Edit Profile View (Hidden by default) -->
+    <div id="edit-profile-view" class="hidden">
+      <div class="px-6 py-6">
+        <h2 class="text-2xl font-bold mb-6">Edit Profile</h2>
+        
+        <div class="edit-profile-form">
+          <div class="form-group">
+            <label>Display Name</label>
+            <input type="text" id="edit-name" placeholder="Your display name" value="almawontmiss">
+          </div>
+
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="edit-username" placeholder="@username" value="@almawontmiss">
+          </div>
+
+          <div class="form-group">
+            <label>Bio</label>
+            <textarea id="edit-bio" placeholder="Tell us about yourself...">Just here to miss nothing 🔥
+Daily drops • Fashion • Lifestyle • Vibes only</textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Date of Birth</label>
+            <input type="date" id="edit-dob" value="2000-01-15">
+            <p class="text-xs text-zinc-500 mt-2">This won't be displayed on your profile</p>
+          </div>
+
+          <div class="form-group">
+            <label>Signup Year (Auto-filled, cannot change)</label>
+            <input type="number" id="edit-signup-year" value="2024" disabled style="opacity: 0.6; cursor: not-allowed;">
+            <p class="text-xs text-zinc-500 mt-2">This shows when you joined Deliver</p>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn-save" onclick="saveProfile()">Save Changes</button>
+            <button class="btn-cancel" onclick="cancelEdit()">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="fixed bottom-0 left-0 right-0 max-w-2xl mx-auto bg-unified border-t border-zinc-800">
+    <div class="flex justify-around items-center py-4 px-4">
+      <button onclick="goHome()" class="text-2xl hover:text-green-400 transition" title="Home">
+        <i class="fas fa-home"></i>
+      </button>
+      <button onclick="openSearch()" class="text-2xl hover:text-green-400 transition" title="Search">
+        <i class="fas fa-search"></i>
+      </button>
+      <button onclick="showComposer()" class="text-4xl bg-green-500 hover:bg-green-600 w-16 h-16 rounded-full flex items-center justify-center shadow-xl -mt-8 transition" title="Create">
+        <span class="text-white font-bold text-3xl">+</span>
+      </button>
+      <button onclick="notifications()" class="text-2xl hover:text-green-400 transition" title="Notifications">
+        <i class="fas fa-bell"></i>
+      </button>
+      <button onclick="goProfile()" class="text-2xl text-green-400" title="Profile">
+        <i class="fas fa-user"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Composer Modal -->
+  <div id="composer-modal" class="fixed inset-0 bg-black/70 hidden flex items-end z-50">
+    <div class="w-full bg-zinc-900 rounded-t-3xl p-6 max-w-2xl mx-auto">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold">New Delivery</h2>
+        <button onclick="closeComposer()" class="text-3xl font-bold text-zinc-400">×</button>
+      </div>
+      <textarea id="composer-text" rows="4" 
+        class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl p-4 text-lg placeholder-zinc-500 focus:outline-none focus:border-green-500 resize-none"
+        placeholder="What's happening?"></textarea>
+      <button onclick="deliverPost()" 
+        class="mt-4 w-full bg-green-500 hover:bg-green-600 px-8 py-3 rounded-full font-bold text-lg transition">
+        Deliver
+      </button>
+    </div>
+  </div>
+
+  <!-- Store Item Modal -->
+  <div id="store-modal" class="fixed inset-0 bg-black/80 hidden flex items-center justify-center z-50 p-4">
+    <div class="bg-zinc-900 rounded-3xl p-6 max-w-md w-full max-h-[80vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold" id="modal-title">Store Item</h2>
+        <button onclick="closeStoreModal()" class="text-3xl font-bold text-zinc-400">×</button>
+      </div>
+      <img id="modal-image" src="" alt="Store item" class="w-full rounded-2xl mb-4 aspect-video object-cover">
+      <div id="modal-type" class="inline-block px-3 py-1 bg-green-500 rounded-full text-sm font-bold mb-4"></div>
+      <p id="modal-description" class="text-zinc-300 mb-6"></p>
+      <div class="flex gap-3">
+        <button onclick="viewStoreItem()" class="flex-1 bg-green-500 hover:bg-green-600 px-6 py-3 rounded-full font-bold transition">
+          View Full
+        </button>
+        <button onclick="shareStoreItem()" class="flex-1 border border-zinc-600 hover:border-white px-6 py-3 rounded-full font-bold transition">
+          Share
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // User profile data with engagement counters
+    let userProfile = {
+      displayName: "almawontmiss",
+      username: "@almawontmiss",
+      bio: "Just here to miss nothing 🔥\nDaily drops • Fashion • Lifestyle • Vibes only",
+      dateOfBirth: "2000-01-15",
+      signupYear: 2024,
+      delivers: 0,
+      likes: 0,
+      followers: 0,
+      following: 0
+    };
+
+    // Device types and their icons
+    const devices = {
+      'iPhone': { icon: 'fa-mobile', label: 'iPhone' },
+      'Android': { icon: 'fa-android', label: 'Android' },
+      'Mac': { icon: 'fa-apple', label: 'Mac' },
+      'Windows': { icon: 'fa-windows', label: 'Windows' },
+      'Linux': { icon: 'fa-linux', label: 'Linux' }
+    };
+
+    // User deliveries storage
+    let userDeliveries = [];
+
+    // Other users' deliveries
+    let otherDeliveries = [
+      {
+        id: 101,
+        user: "@designstudio",
+        avatar: "https://via.placeholder.com/40",
+        time: "1h",
+        content: "New design system just dropped. Clean, minimal, and production-ready.",
+        device: "Windows",
+        likes: 320,
+        moves: 89,
+        replies: 45
+      },
+      {
+        id: 102,
+        user: "@creativeminds",
+        avatar: "https://via.placeholder.com/40",
+        time: "3h",
+        content: "The future of UI design is here. Let's rebuild the web together.",
+        device: "Android",
+        likes: 500,
+        moves: 150,
+        replies: 80
+      },
+      {
+        id: 103,
+        user: "@techtrends",
+        avatar: "https://via.placeholder.com/40",
+        time: "6h",
+        content: "AI is transforming how we build software. Exciting times ahead!",
+        device: "Linux",
+        likes: 1200,
+        moves: 450,
+        replies: 200
+      }
+    ];
+
+    // User's replies to other people's deliveries
+    let userReplies = [];
+
+    // Bookmarked deliveries
+    let bookmarkedDeliveries = [];
+
+    // Liked deliveries
+    let likedDeliveries = [];
+
+    // Store items (videos and pictures)
+    let storeItems = [
+      {
+        id: 1,
+        title: "YOUR HEART WILL BE BROKEN",
+        type: "Video",
+        image: "https://images.unsplash.com/photo-1485579149c0-123dd979885f?w=400&h=600&fit=crop",
+        description: "A beautiful cinematic piece about love and heartbreak.",
+        duration: "2:34"
+      },
+      {
+        id: 2,
+        title: "AVATAR: FIRE AND ASH",
+        type: "Video",
+        image: "https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=400&h=600&fit=crop",
+        description: "Epic adventure and stunning visual effects.",
+        duration: "3:12"
+      },
+      {
+        id: 3,
+        title: "HOPPERS",
+        type: "Picture",
+        image: "https://images.unsplash.com/photo-1535016120754-881d810112fd?w=400&h=600&fit=crop",
+        description: "A fun and colorful animated character showcase.",
+        duration: null
+      },
+      {
+        id: 4,
+        title: "THE SUPER MARIO",
+        type: "Video",
+        image: "https://images.unsplash.com/photo-1538481143235-a9d42016aff9?w=400&h=600&fit=crop",
+        description: "The legendary adventure continues with new worlds.",
+        duration: "2:45"
+      },
+      {
+        id: 5,
+        title: "SHELTER",
+        type: "Video",
+        image: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=400&h=600&fit=crop",
+        description: "A gripping thriller about survival and resilience.",
+        duration: "1:58"
+      },
+      {
+        id: 6,
+        title: "PROPHET",
+        type: "Picture",
+        image: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=400&h=600&fit=crop",
+        description: "Artistic portrait with mystical vibes.",
+        duration: null
+      }
+    ];
+
+    function updateProfileDisplay() {
+      document.getElementById('display-name').textContent = userProfile.displayName;
+      document.getElementById('display-username').textContent = userProfile.username + " • Creator";
+      document.getElementById('display-bio').textContent = userProfile.bio;
+      document.getElementById('signup-year-badge').textContent = `Joined ${userProfile.signupYear}`;
+      document.getElementById('nav-title').innerHTML = `<h1 class="font-bold text-2xl tracking-tight">${userProfile.displayName}</h1>`;
+      
+      // Update stats
+      document.getElementById('delivers-count').textContent = userProfile.delivers;
+      document.getElementById('likes-count').textContent = userProfile.likes;
+      document.getElementById('followers-count').textContent = userProfile.followers;
+      document.getElementById('following-count').textContent = userProfile.following;
+    }
+
+    function openEditProfile() {
+      document.getElementById('profile-view').classList.add('hidden');
+      document.getElementById('edit-profile-view').classList.remove('hidden');
+      document.getElementById('nav-title').innerHTML = `<h1 class="font-bold text-2xl tracking-tight">Edit Profile</h1>`;
+    }
+
+    function saveProfile() {
+      userProfile.displayName = document.getElementById('edit-name').value || "almawontmiss";
+      userProfile.username = document.getElementById('edit-username').value || "@almawontmiss";
+      userProfile.bio = document.getElementById('edit-bio').value;
+      userProfile.dateOfBirth = document.getElementById('edit-dob').value;
+
+      updateProfileDisplay();
+      cancelEdit();
+      alert('Profile updated successfully!');
+    }
+
+    function cancelEdit() {
+      document.getElementById('edit-profile-view').classList.add('hidden');
+      document.getElementById('profile-view').classList.remove('hidden');
+      updateProfileDisplay();
+    }
+
+    function getDeviceBadge(device) {
+      const deviceInfo = devices[device] || devices['iPhone'];
+      return `<div class="device-badge"><i class="fas ${deviceInfo.icon}"></i> ${deviceInfo.label}</div>`;
+    }
+
+    function renderDeliveryCard(delivery, showActions = true, highlightText = '') {
+      let content = delivery.content;
+      if (highlightText) {
+        const regex = new RegExp(`(${highlightText})`, 'gi');
+        content = content.replace(regex, '<span class="search-highlight">$1</span>');
+      }
+
+      return `
+        <div class="delivery p-6 hover:bg-zinc-800/50 cursor-pointer transition border-b border-zinc-800 bg-unified">
+          <div class="flex gap-4">
+            <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-600 rounded-full flex-shrink-0"></div>
+            <div class="flex-1">
+              <div class="flex items-center gap-2">
+                <span class="font-bold">${delivery.user}</span>
+                <span class="text-zinc-500 text-sm">${delivery.time}</span>
+              </div>
+              ${getDeviceBadge(delivery.device)}
+              <p class="mt-2 text-white leading-relaxed">${content}</p>
+              
+              <!-- Action Buttons -->
+              ${showActions ? `
+              <div class="flex justify-between mt-4 text-zinc-500 text-sm max-w-xs">
+                <button onclick="likeDelivery(${delivery.id})" class="hover:text-pink-500 transition flex items-center gap-1">
+                  <i class="far fa-heart"></i> ${delivery.likes}
+                </button>
+                <button onclick="moveDelivery(${delivery.id})" class="hover:text-blue-500 transition flex items-center gap-1">
+                  <i class="fas fa-share-alt"></i> ${delivery.moves}
+                </button>
+                <button onclick="replyDelivery(${delivery.id})" class="hover:text-green-500 transition flex items-center gap-1">
+                  <i class="far fa-comment"></i> ${delivery.replies}
+                </button>
+                <button onclick="moreOptions(${delivery.id})" class="hover:text-yellow-500 transition">
+                  <i class="fas fa-ellipsis-h"></i>
+                </button>
+              </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFeed() {
+      const feed = document.getElementById('feed');
+      
+      if (userDeliveries.length === 0) {
+        feed.innerHTML = `
+          <div class="text-center py-20 text-zinc-500 px-6">
+            <i class="fas fa-seedling text-6xl mb-4 text-green-500 block"></i>
+            <p class="text-lg">No deliveries yet</p>
+            <p class="text-sm mt-2">When you deliver something, it will appear here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      feed.innerHTML = userDeliveries.map(delivery => renderDeliveryCard(delivery)).join('');
+    }
+
+    function renderReplies() {
+      const feed = document.getElementById('replies-feed');
+      
+      if (userReplies.length === 0) {
+        feed.innerHTML = `
+          <div class="text-center py-20 text-zinc-500 px-6">
+            <i class="fas fa-reply text-6xl mb-4 text-blue-500 block"></i>
+            <p class="text-lg">No replies yet</p>
+            <p class="text-sm mt-2">Replies to other deliveries will appear here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      feed.innerHTML = userReplies.map(reply => `
+        <div class="p-6 border-b border-zinc-800 bg-unified">
+          <div class="flex gap-4">
+            <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-cyan-600 rounded-full flex-shrink-0"></div>
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="font-bold text-blue-400">Your reply to ${reply.originalUser}</span>
+                <span class="text-zinc-500 text-sm">${reply.time}</span>
+              </div>
+              ${getDeviceBadge(reply.device)}
+              <p class="mt-2 text-white leading-relaxed mb-4">${reply.replyContent}</p>
+              
+              <!-- Original Delivery Highlight -->
+              <div class="reply-highlight">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="font-bold text-sm">${reply.originalUser}</span>
+                </div>
+                <p class="text-sm text-zinc-300">${reply.originalContent}</p>
+              </div>
+              
+              <!-- Action Buttons -->
+              <div class="flex justify-between mt-4 text-zinc-500 text-sm max-w-xs">
+                <button class="hover:text-pink-500 transition flex items-center gap-1">
+                  <i class="far fa-heart"></i> Like
+                </button>
+                <button class="hover:text-blue-500 transition flex items-center gap-1">
+                  <i class="fas fa-share-alt"></i> Share
+                </button>
+                <button class="hover:text-green-500 transition flex items-center gap-1">
+                  <i class="far fa-comment"></i> View
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderFlap() {
+      const feed = document.getElementById('flap-feed');
+      
+      if (bookmarkedDeliveries.length === 0) {
+        feed.innerHTML = `
+          <div class="text-center py-20 text-zinc-500 px-6">
+            <i class="fas fa-bookmark text-6xl mb-4 text-yellow-500 block"></i>
+            <p class="text-lg">No bookmarked deliveries</p>
+            <p class="text-sm mt-2">Bookmark deliveries to save them for later.</p>
+          </div>
+        `;
+        return;
+      }
+
+      feed.innerHTML = bookmarkedDeliveries.map(delivery => renderDeliveryCard(delivery)).join('');
+    }
+
+    function renderLikes() {
+      const feed = document.getElementById('likes-feed');
+      
+      if (likedDeliveries.length === 0) {
+        feed.innerHTML = `
+          <div class="text-center py-20 text-zinc-500 px-6">
+            <i class="fas fa-heart text-6xl mb-4 text-pink-500 block"></i>
+            <p class="text-lg">No liked deliveries</p>
+            <p class="text-sm mt-2">Like deliveries to save them here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      feed.innerHTML = likedDeliveries.map(delivery => renderDeliveryCard(delivery)).join('');
+    }
+
+    function renderStore() {
+      const grid = document.getElementById('store-grid');
+      grid.innerHTML = storeItems.map(item => `
+        <div class="store-card" onclick="openStoreModal(${item.id})">
+          <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover">
+          ${item.type === 'Video' ? `<div class="play-icon"><i class="fas fa-play"></i></div>` : ''}
+          <div class="store-card-overlay">
+            <div class="store-card-title">${item.title}</div>
+            <div class="store-card-meta">
+              <i class="fas fa-${item.type === 'Video' ? 'play-circle' : 'image'}"></i> ${item.type}
+              ${item.duration ? ` • ${item.duration}` : ''}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function performSearch() {
+      const query = document.getElementById('search-input').value.toLowerCase();
+      const resultsContainer = document.getElementById('search-results');
+
+      if (!query) {
+        resultsContainer.innerHTML = `
+          <div class="text-center py-20 text-zinc-500 px-6">
+            <i class="fas fa-search text-6xl mb-4 text-zinc-600 block"></i>
+            <p class="text-lg">Start searching</p>
+            <p class="text-sm mt-2">Search for deliveries, users, words, and more</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Search in all deliveries
+      const allDeliveries = [...userDeliveries, ...otherDeliveries];
+      const results = allDeliveries.filter(delivery => 
+        delivery.content.toLowerCase().includes(query) ||
+        delivery.user.toLowerCase().includes(query)
+      );
+
+      if (results.length === 0) {
+        resultsContainer.innerHTML = `
+          <div class="text-center py-20 text-zinc-500 px-6">
+            <i class="fas fa-search-minus text-6xl mb-4 block"></i>
+            <p class="text-lg">No results found</p>
+            <p class="text-sm mt-2">Try searching for different words or users</p>
+          </div>
+        `;
+        return;
+      }
+
+      resultsContainer.innerHTML = results.map(delivery => renderDeliveryCard(delivery, true, query)).join('');
+    }
+
+    function openStoreModal(itemId) {
+      const item = storeItems.find(i => i.id === itemId);
+      if (!item) return;
+
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-image').src = item.image;
+      document.getElementById('modal-type').innerHTML = `<i class="fas fa-${item.type === 'Video' ? 'play-circle' : 'image'} mr-2"></i>${item.type}`;
+      document.getElementById('modal-description').textContent = item.description;
+      document.getElementById('store-modal').classList.remove('hidden');
+    }
+
+    function closeStoreModal() {
+      document.getElementById('store-modal').classList.add('hidden');
+    }
+
+    function viewStoreItem() {
+      alert('Opening full view of store item...');
+    }
+
+    function shareStoreItem() {
+      alert('Sharing store item...');
+    }
+
+    // Tab Switching
+    function switchTab(index) {
+      // Hide all main tabs
+      document.getElementById('delivery-tab').classList.add('hidden');
+      document.getElementById('flap-tab').classList.add('hidden');
+      document.getElementById('likes-tab').classList.add('hidden');
+      document.getElementById('search-tab').classList.add('hidden');
+      
+      // Reset all tab buttons
+      for (let i = 0; i < 4; i++) {
+        const tab = document.getElementById(`tab-${i}`);
+        tab?.classList.remove('tab-active');
+        tab?.classList.add('tab-inactive');
+      }
+      
+      // Show selected tab
+      if (index === 0) {
+        document.getElementById('delivery-tab').classList.remove('hidden');
+        document.getElementById('tab-0').classList.add('tab-active');
+      } else if (index === 1) {
+        document.getElementById('flap-tab').classList.remove('hidden');
+        document.getElementById('tab-1').classList.add('tab-active');
+        renderFlap();
+      } else if (index === 2) {
+        document.getElementById('likes-tab').classList.remove('hidden');
+        document.getElementById('tab-2').classList.add('tab-active');
+        renderLikes();
+      } else if (index === 3) {
+        document.getElementById('search-tab').classList.remove('hidden');
+        document.getElementById('tab-3').classList.add('tab-active');
+        document.getElementById('search-input').focus();
+        performSearch();
+      }
+    }
+
+    function switchDeliveryTab(index) {
+      document.getElementById('my-deliveries').classList.add('hidden');
+      document.getElementById('replied-section').classList.add('hidden');
+      document.getElementById('store-section').classList.add('hidden');
+      
+      for (let i = 0; i < 3; i++) {
+        const subtab = document.getElementById(`delivery-subtab-${i}`);
+        subtab?.classList.remove('border-blue-500', 'text-white');
+        subtab?.classList.add('border-transparent', 'text-zinc-400');
+      }
+      
+      if (index === 0) {
+        document.getElementById('my-deliveries').classList.remove('hidden');
+        document.getElementById('delivery-subtab-0').classList.add('border-blue-500', 'text-white');
+        document.getElementById('delivery-subtab-0').classList.remove('border-transparent', 'text-zinc-400');
+        renderFeed();
+      } else if (index === 1) {
+        document.getElementById('replied-section').classList.remove('hidden');
+        document.getElementById('delivery-subtab-1').classList.add('border-blue-500', 'text-white');
+        document.getElementById('delivery-subtab-1').classList.remove('border-transparent', 'text-zinc-400');
+        renderReplies();
+      } else {
+        document.getElementById('store-section').classList.remove('hidden');
+        document.getElementById('delivery-subtab-2').classList.add('border-blue-500', 'text-white');
+        document.getElementById('delivery-subtab-2').classList.remove('border-transparent', 'text-zinc-400');
+        renderStore();
+      }
+    }
+
+    // Composer Functions
+    function showComposer() {
+      document.getElementById('composer-modal').classList.remove('hidden');
+      document.getElementById('composer-text').focus();
+    }
+
+    function closeComposer() {
+      document.getElementById('composer-modal').classList.add('hidden');
+    }
+
+    function deliverPost() {
+      const text = document.getElementById('composer-text').value.trim();
+      if (!text) {
+        alert('Write something before delivering!');
+        return;
+      }
+
+      const deviceOptions = ['iPhone', 'Android', 'Mac', 'Windows', 'Linux'];
+      const randomDevice = deviceOptions[Math.floor(Math.random() * deviceOptions.length)];
+
+      userDeliveries.unshift({
+        id: Date.now(),
+        user: userProfile.username,
+        time: "now",
+        content: text,
+        device: randomDevice,
+        likes: 0,
+        moves: 0,
+        replies: 0,
+        bookmarked: false,
+        liked: false
+      });
+
+      // Increment delivers count
+      userProfile.delivers++;
+
+      document.getElementById('composer-text').value = '';
+      closeComposer();
+      renderFeed();
+      updateProfileDisplay();
+    }
+
+    // Action Functions
+    function likeDelivery(id) {
+      const delivery = userDeliveries.find(d => d.id === id);
+      if (delivery) {
+        delivery.likes++;
+        delivery.liked = true;
+        
+        // Add to liked deliveries if not already there
+        if (!likedDeliveries.find(d => d.id === id)) {
+          likedDeliveries.push(delivery);
+        }
+        
+        // Increment user's total likes
+        userProfile.likes++;
+      }
+      renderFeed();
+      updateProfileDisplay();
+    }
+
+    function moveDelivery(id) {
+      const delivery = userDeliveries.find(d => d.id === id);
+      if (delivery) delivery.moves++;
+      renderFeed();
+    }
+
+    function replyDelivery(id) {
+      const reply = prompt('Write your reply:');
+      if (reply) {
+        const delivery = userDeliveries.find(d => d.id === id);
+        if (delivery) delivery.replies++;
+        renderFeed();
+        alert('Reply posted!');
+      }
+    }
+
+    function moreOptions(id) {
+      alert('More options menu for delivery #' + id);
+    }
+
+    // Navigation Functions
+    function goBack() {
+      alert('Going back to previous screen');
+    }
+
+    function goHome() {
+      alert('Going to home feed');
+    }
+
+    function openSearch() {
+      switchTab(3);
+    }
+
+    function notifications() {
+      alert('Opening notifications');
+    }
+
+    function goProfile() {
+      alert('You are already on your profile');
+    }
+
+    function shareProfile() {
+      alert('Sharing profile...');
+    }
+
+    // Initialize
+    updateProfileDisplay();
+    renderFeed();
+  </script>
+</body>
+</html>
